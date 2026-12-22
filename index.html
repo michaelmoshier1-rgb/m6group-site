@@ -39,6 +39,9 @@ em.accent{font-style:italic;color:var(--leaf)}
 html{scroll-padding-top:90px}
 .nav img{height:48px;width:auto;display:block}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;font-size:15px}
+.nav ul{margin-left:auto}
+.navcta{margin-left:22px;display:inline-block;background:linear-gradient(180deg,var(--brass-lt) 0%,var(--brass) 100%);color:var(--forest);text-decoration:none;font:600 14.5px/1 var(--sans);padding:12px 20px;border-radius:999px;white-space:nowrap}
+.navcta:hover{background:var(--brass-lt)}
 .nav li a{position:relative;display:block;padding:14px 16px 12px;text-decoration:none;color:#8e8e93;font-weight:600;letter-spacing:-.1px;transition:color .2s}
 .nav li a:hover{color:#cdd3de}
 .nav li a.on{color:var(--brass-lt)}
@@ -187,7 +190,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media (max-width:560px){
   .wrap{padding:0 20px}
-  .nav{flex-direction:column;align-items:flex-start;gap:14px;padding:12px 0 2px}
+  .nav{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo cta" "tabs tabs";align-items:center;row-gap:14px;padding:12px 0 2px}
+  .nav>a:first-child{grid-area:logo}
+  .nav ul{grid-area:tabs;margin-left:0}
+  .navcta{grid-area:cta;margin-left:0;padding:10px 16px;font-size:13px}
   .nav img{height:34px}
   .nav ul{width:100%;justify-content:space-between}
   .nav li a{padding:12px 4px 10px;font-size:13px}
@@ -218,8 +224,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <li><a href="#about">About</a></li>
         <li><a href="#markets">Markets</a></li>
         <li><a href="#thesis">Thesis</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
+      <a class="navcta" href="#contact">Contact us</a>
     </nav>
   </div>
 </div>
@@ -399,11 +405,11 @@ var MAP_POINTS = [{"name": "Indianapolis", "sub": "IN", "x": 667.8, "y": 271.8, 
 <script>
 (function(){
   var links=[].slice.call(document.querySelectorAll('.nav li a'));
-  var ids=links.map(function(a){return a.getAttribute('href').slice(1)});
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1)}).concat(['contact']);
   function pick(){
     var cur=ids[0], y=window.scrollY+window.innerHeight*0.35;
     ids.forEach(function(id){var el=document.getElementById(id); if(el&&el.getBoundingClientRect().top+window.scrollY<=y) cur=id;});
-    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur=ids[ids.length-1];
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4) cur='contact';
     links.forEach(function(a){var on=a.getAttribute('href')==='#'+cur; a.classList.toggle('on',on); if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');});
   }
   window.addEventListener('scroll',pick,{passive:true}); window.addEventListener('resize',pick); pick();
